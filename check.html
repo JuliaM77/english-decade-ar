@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Проверка файлов</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;margin:16px;background:#0c1a3d;color:#fff}td{padding:4px 10px}.ok{color:#5be37d}.bad{color:#ff6b6b}</style></head><body>
+<h2>Проверка файлов сайта</h2><table id="t"></table><p id="sum">Проверяю…</p>
+<script src="js/three.min.js"></script><script src="js/GLTFLoader.js"></script>
+<script>
+{const ids=['santa','snowman','reindeer','tree','present','nutcracker','gingerbread','candycane'];const t=document.getElementById('t');let bad=0,n=0;
+function row(name,ok,info){const r=t.insertRow();r.insertCell().textContent=name;const c=r.insertCell();c.textContent=ok?'OK':'ОШИБКА';c.className=ok?'ok':'bad';r.insertCell().textContent=info;n++;if(!ok)bad++}
+(async()=>{const AC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+ for(const id of ids){const t0=performance.now();
+  try{const g=await new Promise((res,rej)=>new THREE.GLTFLoader().load('models/'+id+'.glb',res,undefined,rej));let m=0;g.scene.traverse(o=>{if(o.isMesh)m++});row('модель '+id,m>0&&g.animations.length>0,m+' частей, анимаций '+g.animations.length+', '+Math.round(performance.now()-t0)+' мс')}catch(e){row('модель '+id,false,String(e).slice(0,80))}
+  for(const a of[id,id+'-cheese']){try{const r=await fetch('audio/'+a+'.mp3');if(!r.ok)throw r.status;const b=await r.arrayBuffer();const ctx=new AC(1,44100,44100);const d=await new Promise((res,rej)=>ctx.decodeAudioData(b,res,rej));row('голос '+a,d.duration>.3,d.duration.toFixed(1)+' с')}catch(e){row('голос '+a,false,String(e))}}}
+ for(const f of['js/model-viewer.min.js','js/arphoto.js','js/magiccam.js','js/music.js','js/speech.js','js/captions.js','js/RoomEnvironment.js']){try{const r=await fetch(f);row(f,r.ok,(r.headers.get('content-length')||'')+' байт')}catch(e){row(f,false,String(e))}}
+ document.getElementById('sum').textContent=bad?('Ошибок: '+bad+' из '+n):('Все '+n+' файлов загружаются ✔');document.title=bad?'FAIL '+bad:'ALL OK '+n})()}
+</script></body></html>
