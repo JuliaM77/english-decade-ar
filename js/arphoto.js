@@ -13,20 +13,22 @@ function init(){R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDra
  scene.add(new THREE.HemisphereLight('#ffffff','#556677',.7));const d=new THREE.DirectionalLight('#ffffff',.8);d.position.set(1,3,2);scene.add(d);
  reticle=new THREE.Group();const ring=new THREE.Mesh(new THREE.RingGeometry(.13,.17,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffcf33}));const dot=new THREE.Mesh(new THREE.CircleGeometry(.03,20).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffffff}));reticle.add(ring,dot);reticle.matrixAutoUpdate=false;reticle.visible=false;scene.add(reticle);
  shadow=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:shadowTex(),transparent:true,depthWrite:false}));shadow.visible=false;scene.add(shadow);clock=new THREE.Clock()}
-function loadHero(id){return new Promise((res,rej)=>new THREE.GLTFLoader().load('models/'+id+'.glb',g=>res(g),undefined,rej))}
-async function start(o){opts=o;ARPhoto.last=o;if(session)return;
- try{
-  await MagicCam.loadLibs();if(!R)init();
-  if(hero){scene.remove(hero);hero=null}
-  const g=await loadHero(o.id);hero=g.scene;hero.visible=false;scene.add(hero);mixer=new THREE.AnimationMixer(hero);if(g.animations[0])mixer.clipAction(g.animations[0]).play();
-  scaleK=1;hero.scale.setScalar(1);placed=false;
-  $('xr').hidden=false;$('xrCap').hidden=true;$('xrPlace').hidden=false;$('xrShot').hidden=true;$('xrSize').hidden=true;$('xrMove').hidden=true;$('xrTimer').hidden=true;msg('Медленно поводи телефоном над полом…');
-  session=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay','camera-access','light-estimation'],domOverlay:{root:$('xr')}});
+const cache={};
+function loadHero(id){return cache[id]||(cache[id]=MagicCam.loadLibs().then(()=>new Promise((res,rej)=>new THREE.GLTFLoader().load('models/'+id+'.glb',res,undefined,e=>{delete cache[id];rej(e)}))))}
+function prefetch(id){supported.then(ok=>{if(ok)loadHero(id).catch(()=>{})})}
+function ui(){$('xr').hidden=false;$('xrCap').hidden=true;$('xrPlace').hidden=true;$('xrShot').hidden=true;$('xrSize').hidden=true;$('xrMove').hidden=true;$('xrTimer').hidden=true}
+async function start(o){opts=o;ARPhoto.last=o;if(session)return;ui();msg('Открываю камеру…');
+ // the AR session must be requested first, while the tap still counts as a user action
+ try{session=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay','camera-access','light-estimation'],domOverlay:{root:$('xr')}})}
+ catch(e){console.error(e);session=null;$('xr').hidden=true;o.fail&&o.fail();return}
+ session.addEventListener('end',ended);
+ try{msg('Загружаю героя…');await MagicCam.loadLibs();if(!R)init();
+  const g=await loadHero(o.id);if(hero)scene.remove(hero);hero=g.scene;hero.visible=false;hero.rotation.set(0,0,0);scene.add(hero);
+  mixer=new THREE.AnimationMixer(hero);if(g.animations[0])mixer.clipAction(g.animations[0]).play();scaleK=1;hero.scale.setScalar(1);placed=false;
   R.xr.setReferenceSpaceType('local');await R.xr.setSession(session);
   const viewer=await session.requestReferenceSpace('viewer');hitSrc=await session.requestHitTestSource({space:viewer});
-  session.addEventListener('end',ended);
-  R.setAnimationLoop(frame);
- }catch(e){console.error(e);$('xr').hidden=true;session=null;o.fail&&o.fail()}}
+  $('xrPlace').hidden=false;msg('Медленно поводи телефоном над полом…');R.setAnimationLoop(frame)}
+ catch(e){console.error(e);msg('Не получилось загрузить героя. Проверь интернет и нажми «Выйти».')}}
 function ended(){R.setAnimationLoop(null);hitSrc=null;session=null;$('xr').hidden=true;window.Speech&&Speech.stop()}
 function stop(){if(session)session.end()}
 function frame(t,f){const dt=clock.getDelta();if(mixer)mixer.update(dt);
@@ -63,5 +65,5 @@ $('xrPlace').onclick=place;$('xrShot').onclick=shot;$('xrClose').onclick=stop;
 $('xrBig').onclick=()=>resize(1.15);$('xrSmall').onclick=()=>resize(1/1.15);
 $('xrMove').onclick=()=>{placed=false;hero.visible=false;shadow.visible=false;$('xrPlace').hidden=false;$('xrShot').hidden=true;$('xrSize').hidden=true;$('xrMove').hidden=true};
 $('xr').addEventListener('beforexrselect',e=>e.preventDefault());
-window.ARPhoto={supported,start,stop,last:null};
+window.ARPhoto={supported,start,stop,prefetch,last:null};
 })();

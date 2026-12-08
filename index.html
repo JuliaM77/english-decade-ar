@@ -245,7 +245,7 @@ function win(){const q=cur();if(!done.includes(q.id)){done.push(q.id);try{localS
  Music.fanfare();Music.play(q.id,1.7);setTimeout(()=>{if(cur()===q)Speech.hero(q.id)},1900);
  $('quest').hidden=true;$('winT').textContent=['Well done!','Super!','Great job!','Excellent!'][Math.floor(Math.random()*4)];
  $('say').textContent='';const b=document.createElement('b');b.textContent=q.show+'!';$('say').append('It\'s ',b,' '+q.s);
- mv.src='models/'+q.id+'.glb';$('capBig').textContent=q.from+' wishes you a Happy New Year and a wonderful English Decade!';
+ mv.src='models/'+q.id+'.glb';window.ARPhoto&&ARPhoto.prefetch(q.id);$('capBig').textContent=q.from+' wishes you a Happy New Year and a wonderful English Decade!';
  $('win').hidden=false;$('win').scrollIntoView({behavior:'smooth',block:'start'})}
 $('listen').onclick=()=>{Music.unlock();Speech.hero(cur().id)};
 window.heroOpts=()=>{Music.unlock();return{id:cur().id,caption:capInfo}};
