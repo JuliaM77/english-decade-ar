@@ -308,6 +308,9 @@ $('gSend').onclick=async()=>{const b=MagicCam.blob&&MagicCam.blob(),text=gText()
 $('gCopy').onclick=async()=>{try{await navigator.clipboard.writeText(gText());$('gTip').textContent='Текст скопирован!'}catch(e){$('gTip').textContent='Выдели текст в белой рамке и скопируй его.'}};
 function route(){const i=Q.findIndex(q=>q.id===location.hash.slice(1));show(i>=0?i:Math.max(0,Q.findIndex(q=>!done.includes(q.id))))}
 addEventListener('hashchange',route);route();
+// warm the cache: current hero first, then the rest, so every hero appears without waiting
+setTimeout(async()=>{const order=[cur().id,...Q.map(q=>q.id).filter(i=>i!==cur().id)];
+ for(const id of order){for(const u of['models/'+id+'.glb','audio/'+id+'.mp3']){try{await fetch(u)}catch(e){}}}},1500);
 document.fonts&&(document.fonts.load('700 40px Fredoka'),document.fonts.load('80px "Great Vibes"'));
 }
 </script>
