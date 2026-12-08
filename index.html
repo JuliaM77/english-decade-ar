@@ -98,7 +98,19 @@ model-viewer[ar-status="session-started"] .arcap{display:block}
 .camtip{position:absolute;left:0;right:0;bottom:calc(43vw + 112px + env(safe-area-inset-bottom));text-align:center;color:#fff;font-size:14px;text-shadow:0 1px 4px #000;margin:0;z-index:3;pointer-events:none}
 .cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:160px;font-weight:700;color:#fff;text-shadow:0 4px 30px #000a;z-index:5;pointer-events:none}
 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:6}.flash.go{animation:fl .5s}@keyframes fl{0%{opacity:1}100%{opacity:0}}
-.res{position:fixed;inset:0;z-index:30;background:#05081cf2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:10px}
+.res{position:fixed;inset:0;z-index:30;background:#05081cf2;display:flex;flex-direction:column;align-items:center;padding:14px 14px 40px;gap:10px;overflow-y:auto}
+.res img{flex:none}
+.gift{width:100%;max-width:460px;margin-top:14px;background:linear-gradient(180deg,#b3202b,#7d1620);border:2px solid #f3d27a66;border-radius:22px;padding:18px 16px;color:#fff}
+.gift h3{margin:0 0 6px;font-size:24px;color:var(--gold);line-height:1.15}
+.gift .gl{color:#ffe9e9!important;font-size:15px!important;text-align:left!important}
+.gin{display:grid;gap:8px;margin-top:10px}.gin label{display:grid;gap:4px;font-size:14px;color:#ffe0a8}
+.gin input{font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid #f3d27a88;background:#0004;color:#fff;min-height:46px}
+.gopts{display:grid;gap:8px;margin:8px 0}
+.gopts button{text-align:left;background:#0003;color:#fff;border:2px solid transparent;font-weight:500;font-size:15px;line-height:1.35;padding:10px 12px}
+.gopts button[aria-checked=true]{border-color:var(--gold);background:#0006}
+.gopts small{display:block;color:#ffd9a0;font-size:13px;margin-top:3px}
+.gprev{background:#fff;color:#13204a;border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.45;white-space:pre-line;margin:8px 0 10px}
+.gsend{width:100%;min-height:56px;font-size:18px}.gcopy{width:100%;margin-top:8px}
 .res img{max-width:100%;max-height:66vh;border-radius:14px;box-shadow:0 10px 40px #000}
 .res .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:460px}
 .res .y{background:var(--gold);color:#13204a}.res .wb{background:#fff;color:#13204a}
@@ -202,6 +214,20 @@ model-viewer[ar-status="session-started"] .arcap{display:block}
   <p id="resTip">Нажми «Сохранить» или удерживай фото пальцем.</p>
   <div class="btns"><button class="y" id="resSave" type="button">Сохранить</button><button class="wb" id="resShare" type="button">Отправить</button></div>
   <div class="btns"><button class="wb" id="resAgain" type="button">Ещё фото</button><button class="wb" id="resDone" type="button">Готово</button></div>
+  <div class="gift" id="gift">
+    <h3>🎁 А теперь самое приятное!</h3>
+    <p class="gl">Отправь свою фотографию любому учителю и поздравь его с Новым годом на английском языке!</p>
+    <div class="gin">
+      <label>Учитель<input id="gTeacher" maxlength="40" placeholder="Mrs Smith / Aigerim Serikovna"></label>
+      <label>Твоё имя<input id="gMe" maxlength="30" placeholder="Dana, 5 «A»"></label>
+    </div>
+    <p class="gl" style="margin-top:10px">Выбери поздравление:</p>
+    <div class="gopts" id="gOpts" role="radiogroup" aria-label="Поздравление"></div>
+    <div class="gprev" id="gPrev" aria-live="polite"></div>
+    <button class="y gsend" id="gSend" type="button">📨 Отправить фото и поздравление</button>
+    <button class="wb gcopy" id="gCopy" type="button">Скопировать текст</button>
+    <p class="gl" id="gTip"></p>
+  </div>
 </section>
 <section class="ed" id="ed" aria-label="Надписи на фото">
   <div class="cv"><canvas id="pc"></canvas></div>
@@ -262,6 +288,23 @@ $('tcancel').onclick=()=>{$('tm').hidden=true};
 $('tform').onsubmit=e=>{e.preventDefault();if($('tpass').value.trim()!=='2026'){$('terr').textContent='Неверный пароль';return}
  done=[];try{localStorage.removeItem('nyq-done');if($('tschool').checked){localStorage.removeItem('nyq-school');school='';$('schoolIn').value=''}}catch(e){}
  $('tm').hidden=true;location.hash=Q[0].id;show(0);$('fb').textContent='';window.scrollTo(0,0)};
+const GREET=[
+ {en:'Dear {T},\nMerry Christmas and Happy New Year! Thank you for your lessons and your kindness. I wish you health, happiness and lots of smiles!\n{M}',ru:'Спасибо за уроки и доброту, желаю здоровья, счастья и улыбок'},
+ {en:'Dear {T},\nHappy New Year 2027! May your year be full of joy, warmth and wonderful surprises. Happy English Decade!\n{M}',ru:'Пусть год будет полон радости, тепла и чудесных сюрпризов'},
+ {en:'Dear {T},\nI wish you a magical Christmas and a bright New Year! You are the best teacher. Thank you for everything!\n{M}',ru:'Волшебного Рождества и яркого Нового года! Вы лучший учитель'},
+ {en:'Dear {T},\nHo-ho-ho! Santa and I wish you a Merry Christmas and a Happy New Year! Let all your dreams come true!\n{M}',ru:'Мы с Сантой желаем, чтобы все мечты сбылись'}];
+let gSel=0;
+function gText(){const t=$('gTeacher').value.trim()||'teacher',m=$('gMe').value.trim();return GREET[gSel].en.replace('{T}',t).replace('\n{M}',m?'\nWith love, '+m:'')}
+function gRender(){$('gOpts').innerHTML=GREET.map((g,i)=>`<button type="button" role="radio" aria-checked="${i===gSel}" data-i="${i}">${g.en.split('\n')[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')}<small>${g.ru}</small></button>`).join('');$('gPrev').textContent=gText()}
+$('gOpts').onclick=e=>{const b=e.target.closest('button');if(b){gSel=+b.dataset.i;gRender()}};
+$('gTeacher').oninput=$('gMe').oninput=()=>{$('gPrev').textContent=gText();try{localStorage.setItem('nyq-me',$('gMe').value)}catch(e){}};
+try{$('gMe').value=localStorage.getItem('nyq-me')||''}catch(e){}
+gRender();
+$('gSend').onclick=async()=>{const b=MagicCam.blob&&MagicCam.blob(),text=gText();
+ if(b&&navigator.canShare){const f=new File([b],'happy-new-year.jpg',{type:'image/jpeg'});if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text});$('gTip').textContent='Отправлено! Ты молодец! 🎉';return}catch(e){if(e&&e.name==='AbortError')return}}}
+ try{await navigator.clipboard.writeText(text)}catch(e){}
+ $('gTip').textContent='Сохрани фото кнопкой «Сохранить» и отправь его учителю в WhatsApp или Telegram. Текст поздравления уже скопирован — просто вставь его в сообщение.'};
+$('gCopy').onclick=async()=>{try{await navigator.clipboard.writeText(gText());$('gTip').textContent='Текст скопирован!'}catch(e){$('gTip').textContent='Выдели текст в белой рамке и скопируй его.'}};
 function route(){const i=Q.findIndex(q=>q.id===location.hash.slice(1));show(i>=0?i:Math.max(0,Q.findIndex(q=>!done.includes(q.id))))}
 addEventListener('hashchange',route);route();
 document.fonts&&(document.fonts.load('700 40px Fredoka'),document.fonts.load('80px "Great Vibes"'));

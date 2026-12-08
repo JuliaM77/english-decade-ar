@@ -55,7 +55,7 @@ async function snap(){if(busy||!stream)return;busy=true;const cd=$('cd');window.
  const vw=vid.videoWidth,vh=vid.videoHeight;if(vw){const s=Math.max(out.width/vw,out.height/vh),dw=vw*s,dh=vh*s;x.save();if(facing==='user'){x.translate(out.width,0);x.scale(-1,1)}x.drawImage(vid,(out.width-dw)/2,(out.height-dh)/2,dw,dh);x.restore()}
  x.drawImage(gl,0,0);x.drawImage(ov,0,0);
  out.toBlob(b=>{busy=false;showResult(b)},'image/jpeg',.92)}
-function showResult(b,id){lastBlob=b;if(id)opts={...(opts||{}),id};$('resImg').src=URL.createObjectURL(b);$('resTip').textContent='Нажми «Сохранить» или удерживай фото пальцем.';$('res').hidden=false;$('resShare').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([b],'x.jpg',{type:'image/jpeg'})]}))}
+function showResult(b,id){lastBlob=b;if(id)opts={...(opts||{}),id};$('resImg').src=URL.createObjectURL(b);$('resTip').textContent='Нажми «Сохранить» или удерживай фото пальцем.';$('res').hidden=false;$('res').scrollTop=0;$('resShare').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([b],'x.jpg',{type:'image/jpeg'})]}))}
 let lastBlob=null;
 $('shutter').onclick=snap;
 $('camClose').onclick=close;
@@ -63,5 +63,5 @@ $('camFlip').onclick=async()=>{facing=facing==='user'?'environment':'user';try{a
 $('resAgain').onclick=()=>{$('res').hidden=true;if($('cam').hidden&&window.ARPhoto&&opts)ARPhoto.start(ARPhoto.last)};
 $('resSave').onclick=()=>{if(!lastBlob)return;const a=document.createElement('a');a.href=URL.createObjectURL(lastBlob);a.download='english-decade-'+(opts?opts.id:'photo')+'.jpg';document.body.appendChild(a);a.click();a.remove();$('resTip').textContent='Фото сохранено в «Загрузки». Если нет — нажми на фото и удерживай.'};
 $('resShare').onclick=async()=>{try{await navigator.share({files:[new File([lastBlob],'english-decade.jpg',{type:'image/jpeg'})],title:'English Decade'})}catch(e){}};
-window.MagicCam={open,close,showResult,loadLibs};
+window.MagicCam={open,close,showResult,loadLibs,blob:()=>lastBlob};
 })();
