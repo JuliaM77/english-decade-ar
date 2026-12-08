@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>New Year AR Quest · English Decade</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
 <script type="module" src="js/model-viewer.min.js"></script>
 <style>
 :root{--bg:#0c1a3d;--card:#16285a;--ink:#f3f6ff;--mut:#aab8e6;--red:#e63946;--grn:#18a558;--gold:#ffcf33}
@@ -75,15 +75,18 @@ model-viewer[ar-status="session-started"] .arcap{display:block}
 .xrcap .t{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;background:var(--gold);color:#13204a;font-weight:700;border-radius:99px;padding:6px 16px;font-size:18px}
 .xrcap .b{position:absolute;left:0;right:0;bottom:0;padding:50px 16px 150px;background:linear-gradient(transparent,#0b1446bb 40%)}
 .xrcap .b small{color:var(--gold);font-size:14px;display:block}.xrcap .b strong{display:block;font-size:30px;line-height:1.1}.xrcap .b span{color:var(--gold);font-size:15px}
+.gv{font-family:'Great Vibes',cursive!important;font-weight:400!important;color:#ffd86b;font-size:46px!important}
+.xrcap .b,.arcap .b{text-align:center;background:linear-gradient(transparent,#0f4a28cc 30%,#780e1ce6)!important}
+.xrcap .b span,.arcap .b span{color:#fff!important}
 .cam{position:fixed;inset:0;z-index:20;background:#000;overflow:hidden;touch-action:none}
 .cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%}
 .cam video{object-fit:cover}.cam video.mirror{transform:scaleX(-1)}
-.cambot{position:absolute;left:12px;right:12px;bottom:calc(166px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;z-index:3;pointer-events:none}
+.cambot{position:absolute;left:12px;right:12px;bottom:calc(43vw + 34px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;z-index:3;pointer-events:none}
 .cambot button{pointer-events:auto;min-height:48px;padding:6px 14px;background:#000b;color:#fff;font-size:15px;border:1px solid #fff5}
 .camMsg{position:absolute;left:20px;right:20px;top:40%;background:#000c;color:#fff;border-radius:16px;padding:16px;text-align:center;z-index:4}
-.shutter{position:absolute;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);width:84px;height:84px;border-radius:50%;background:#fff;border:7px solid var(--gold);z-index:3;box-shadow:0 4px 20px #0008;padding:0}
+.shutter{position:absolute;left:50%;bottom:calc(43vw + 16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:84px;height:84px;border-radius:50%;background:#fff;border:7px solid var(--gold);z-index:3;box-shadow:0 4px 20px #0008;padding:0}
 .shutter:active{transform:translateX(-50%) scale(.92)}
-.camtip{position:absolute;left:0;right:0;bottom:calc(250px + env(safe-area-inset-bottom));text-align:center;color:#fff;font-size:14px;text-shadow:0 1px 4px #000;margin:0;z-index:3;pointer-events:none}
+.camtip{position:absolute;left:0;right:0;bottom:calc(43vw + 112px + env(safe-area-inset-bottom));text-align:center;color:#fff;font-size:14px;text-shadow:0 1px 4px #000;margin:0;z-index:3;pointer-events:none}
 .cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:160px;font-weight:700;color:#fff;text-shadow:0 4px 30px #000a;z-index:5;pointer-events:none}
 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:6}.flash.go{animation:fl .5s}@keyframes fl{0%{opacity:1}100%{opacity:0}}
 .res{position:fixed;inset:0;z-index:30;background:#05081cf2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:10px}
@@ -128,7 +131,7 @@ model-viewer[ar-status="session-started"] .arcap{display:block}
     <p class="say" id="say"></p>
     <model-viewer id="mv" autoplay ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" camera-controls auto-rotate shadow-intensity="1" touch-action="pan-y" interaction-prompt="none" alt="3D герой">
       <span slot="ar-button" hidden></span>
-      <div class="arcap"><div class="t">ENGLISH DECADE 2026</div><div class="b"><small>I GUESSED THE WORD</small><strong id="capBig"></strong><span>Merry Christmas &amp; Happy English Decade!</span></div></div>
+      <div class="arcap"><div class="t">ENGLISH DECADE 2026</div><div class="b"><strong class="gv">Merry Christmas!</strong><span id="capBig"></span></div></div>
     </model-viewer>
     <button class="ghost" id="listen" type="button" style="margin:10px 0 0">🔊 Послушать, что говорит герой</button>
     <button class="big" id="arGo" type="button">🎄 Поставить героя в рекреации (AR)</button>
@@ -153,7 +156,7 @@ model-viewer[ar-status="session-started"] .arcap{display:block}
 </main>
 
 <section class="xr" id="xr" hidden aria-label="AR">
-  <div class="xrcap" id="xrCap" hidden><div class="t">ENGLISH DECADE 2026</div><div class="b"><small>I GUESSED THE WORD</small><strong id="xrWord"></strong><span>Merry Christmas &amp; Happy English Decade!</span></div></div>
+  <div class="xrcap" id="xrCap" hidden><div class="t">ENGLISH DECADE 2026</div><div class="b"><strong class="gv">Merry Christmas!</strong><span id="xrWord"></span></div></div>
   <button class="xrClose" id="xrClose" type="button">✕ Выйти</button>
   <p class="xrMsg" id="xrMsg"></p>
   <div class="cd" id="xrCd" hidden></div>
@@ -191,21 +194,21 @@ model-viewer[ar-status="session-started"] .arcap{display:block}
 {
 const $=id=>document.getElementById(id);
 const Q=[
- {id:'santa',w:'santa',show:'SANTA CLAUS',a:['santa','santaclaus','fatherchristmas','santaklaus','santaclause'],r:'I have a red coat and a long white beard. I bring presents on Christmas night. Ho-ho-ho!',ru:'Красная шуба, белая борода, приносит подарки.',s:'Ho-ho-ho! Merry Christmas!'},
- {id:'snowman',w:'snowman',show:'SNOWMAN',a:['snowman','snowmen'],r:'I am made of snow. I have a carrot nose. I melt in the sun!',ru:'Сделан из снега, нос — морковка.',s:'He is white and cold.'},
- {id:'reindeer',w:'reindeer',show:'REINDEER',a:['reindeer','deer','raindeer','rudolph'],r:'I have big antlers and a red nose. I pull Santa\'s sleigh in the sky.',ru:'Везёт сани Санты, на голове рога.',s:'It can fly in the sky!'},
- {id:'tree',w:'christmas tree',show:'CHRISTMAS TREE',a:['christmastree','tree','newyeartree','firtree','xmastree'],r:'I am green. At New Year I stand in your home with toys and lights on me.',ru:'Зелёная, на неё вешают игрушки.',s:'It is green and bright.'},
- {id:'present',w:'present',show:'PRESENT',a:['present','gift','presents','gifts','giftbox'],r:'I am a box with a bow. You find me under the tree. What is inside?',ru:'Коробка с бантом под ёлкой.',s:'I love presents!'},
- {id:'nutcracker',w:'nutcracker',show:'NUTCRACKER',a:['nutcracker','nutcraker','nutcrackers','soldier','toysoldier'],r:'I am a wooden toy soldier. I have a big mouth and I can crack nuts!',ru:'Деревянный солдатик, умеет колоть орехи.',s:'He can crack nuts!'},
- {id:'gingerbread',w:'gingerbread man',show:'GINGERBREAD MAN',a:['gingerbreadman','gingerbread','gingerman','cookie','gingerbreadcookie'],r:'I am a sweet cookie man. I am brown. Run, run, as fast as you can!',ru:'Печенье-человечек, коричневый, сладкий.',s:'Run, run, as fast as you can!'},
- {id:'candycane',w:'candy cane',show:'CANDY CANE',a:['candycane','candy','candystick','cane'],r:'I am a sweet stick. I am red and white. I look like the letter J.',ru:'Красно-белая сладкая палочка, похожа на букву J.',s:'It is red, white and sweet.'}
+ {id:'santa',from:'Santa Claus',w:'santa',show:'SANTA CLAUS',a:['santa','santaclaus','fatherchristmas','santaklaus','santaclause'],r:'I have a red coat and a long white beard. I bring presents on Christmas night. Ho-ho-ho!',ru:'Красная шуба, белая борода, приносит подарки.',s:'Ho-ho-ho! Merry Christmas!'},
+ {id:'snowman',from:'The Snowman',w:'snowman',show:'SNOWMAN',a:['snowman','snowmen'],r:'I am made of snow. I have a carrot nose. I melt in the sun!',ru:'Сделан из снега, нос — морковка.',s:'He is white and cold.'},
+ {id:'reindeer',from:'Rudolph the Reindeer',w:'reindeer',show:'REINDEER',a:['reindeer','deer','raindeer','rudolph'],r:'I have big antlers and a red nose. I pull Santa\'s sleigh in the sky.',ru:'Везёт сани Санты, на голове рога.',s:'It can fly in the sky!'},
+ {id:'tree',from:'The Christmas Tree',w:'christmas tree',show:'CHRISTMAS TREE',a:['christmastree','tree','newyeartree','firtree','xmastree'],r:'I am green. At New Year I stand in your home with toys and lights on me.',ru:'Зелёная, на неё вешают игрушки.',s:'It is green and bright.'},
+ {id:'present',from:'Your Christmas Present',w:'present',show:'PRESENT',a:['present','gift','presents','gifts','giftbox'],r:'I am a box with a bow. You find me under the tree. What is inside?',ru:'Коробка с бантом под ёлкой.',s:'I love presents!'},
+ {id:'nutcracker',from:'The Nutcracker',w:'nutcracker',show:'NUTCRACKER',a:['nutcracker','nutcraker','nutcrackers','soldier','toysoldier'],r:'I am a wooden toy soldier. I have a big mouth and I can crack nuts!',ru:'Деревянный солдатик, умеет колоть орехи.',s:'He can crack nuts!'},
+ {id:'gingerbread',from:'The Gingerbread Man',w:'gingerbread man',show:'GINGERBREAD MAN',a:['gingerbreadman','gingerbread','gingerman','cookie','gingerbreadcookie'],r:'I am a sweet cookie man. I am brown. Run, run, as fast as you can!',ru:'Печенье-человечек, коричневый, сладкий.',s:'Run, run, as fast as you can!'},
+ {id:'candycane',from:'The Candy Cane',w:'candy cane',show:'CANDY CANE',a:['candycane','candy','candystick','cane'],r:'I am a sweet stick. I am red and white. I look like the letter J.',ru:'Красно-белая сладкая палочка, похожа на букву J.',s:'It is red, white and sweet.'}
 ];
 const norm=s=>s.toLowerCase().replace(/\b(a|an|the)\b/g,'').replace(/[^a-z]/g,'');
 let idx=0,tries=0,shown=0,done=[],school='';
 try{done=JSON.parse(localStorage.getItem('nyq-done'))||[];school=localStorage.getItem('nyq-school')||''}catch(e){}
 $('schoolIn').value=school;$('schoolIn').oninput=e=>{school=e.target.value;try{localStorage.setItem('nyq-school',school)}catch(e){}};
 const cur=()=>Q[idx];
-const capInfo=()=>({word:cur().show,words:Q.filter(q=>done.includes(q.id)).map(q=>q.show),total:Q.length,school});
+const capInfo=()=>({from:cur().from,school});
 function muteLabel(){$('mute').textContent=Music.muted?'♪ Музыка выкл':'♪ Музыка вкл'}
 muteLabel();$('mute').onclick=()=>{Music.unlock();Music.setMuted(!Music.muted);muteLabel()};
 function blanks(){let k=0;return cur().w.split('').map(c=>c===' '?' ':(k++<shown?c.toUpperCase():'_')).join(' ')}
@@ -221,7 +224,7 @@ function win(){const q=cur();if(!done.includes(q.id)){done.push(q.id);try{localS
  Music.fanfare();Music.play(q.id,1.7);setTimeout(()=>{if(cur()===q)Speech.hero(q.id)},1900);
  $('quest').hidden=true;$('winT').textContent=['Well done!','Super!','Great job!','Excellent!'][Math.floor(Math.random()*4)];
  $('say').textContent='';const b=document.createElement('b');b.textContent=q.show+'!';$('say').append('It\'s ',b,' '+q.s);
- mv.src='models/'+q.id+'.glb';$('capBig').textContent=q.show+'!';
+ mv.src='models/'+q.id+'.glb';$('capBig').textContent=q.from+' wishes you a Happy New Year and a wonderful English Decade!';
  $('win').hidden=false;$('win').scrollIntoView({behavior:'smooth',block:'start'})}
 $('listen').onclick=()=>{Music.unlock();Speech.hero(cur().id)};
 window.heroOpts=()=>{Music.unlock();return{id:cur().id,caption:capInfo}};
@@ -235,7 +238,7 @@ $('edBack').onclick=()=>$('ed').classList.remove('show');
 $('edSave').onclick=()=>{if(!edBlob)return;const a=document.createElement('a');a.href=URL.createObjectURL(edBlob);a.download='english-decade-'+cur().id+'.jpg';document.body.appendChild(a);a.click();a.remove()};
 function route(){const i=Q.findIndex(q=>q.id===location.hash.slice(1));show(i>=0?i:Math.max(0,Q.findIndex(q=>!done.includes(q.id))))}
 addEventListener('hashchange',route);route();
-document.fonts&&document.fonts.load('700 40px Fredoka');
+document.fonts&&(document.fonts.load('700 40px Fredoka'),document.fonts.load('80px "Great Vibes"'));
 }
 </script>
 <script src="js/magiccam.js"></script>
@@ -243,7 +246,7 @@ document.fonts&&document.fonts.load('700 40px Fredoka');
 <script>
 {
 const $=id=>document.getElementById(id);let xrOK=false;ARPhoto.supported.then(ok=>{xrOK=ok});
-$('arGo').onclick=()=>{const o=window.heroOpts();$('xrWord').textContent=o.caption().word+'!';const mv=$('mv');
+$('arGo').onclick=()=>{const o=window.heroOpts();$('xrWord').textContent=o.caption().from+' wishes you a Happy New Year and a wonderful English Decade!';const mv=$('mv');
  if(xrOK)ARPhoto.start({...o,fail:()=>{if(mv.canActivateAR)mv.activateAR();else MagicCam.open(o)}});
  else if(mv.canActivateAR)mv.activateAR();else{$('arNote').textContent='На этом телефоне AR нет — открываю волшебную камеру.';MagicCam.open(o)}};
 }
