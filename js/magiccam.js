@@ -26,7 +26,7 @@ async function open(o){opts=o;$('cam').hidden=false;document.body.classList.add(
  catch(e){$('camMsg').textContent='Не получилось включить камеру. Разреши доступ к камере для этого сайта (значок замка в адресной строке) и попробуй ещё раз.';}
  flakes=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*3,s:.0006+Math.random()*.0015,w:Math.random()*6}));
  cancelAnimationFrame(raf);loop()}
-function close(){window.Speech&&Speech.stop();cancelAnimationFrame(raf);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('cam').hidden=true;$('res').hidden=true;document.body.classList.remove('noscroll');opts&&opts.onClose&&opts.onClose()}
+function close(){$('res').hidden=true;window.Speech&&Speech.stop();cancelAnimationFrame(raf);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('cam').hidden=true;$('res').hidden=true;document.body.classList.remove('noscroll');opts&&opts.onClose&&opts.onClose()}
 function loop(t=0){raf=requestAnimationFrame(loop);if(!R||!hero||!st)return;if(!clock)clock=new THREE.Clock();const dt=clock.getDelta();if(mixer&&!matchMedia('(prefers-reduced-motion:reduce)').matches)mixer.update(dt);
  const k=(st.h*H*dpr)/hero.userData.h,bx=st.x*W*dpr,by=(1-st.y)*H*dpr;
  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -54,13 +54,14 @@ async function snap(){if(busy||!stream)return;busy=true;const cd=$('cd');window.
  const out=document.createElement('canvas');out.width=gl.width;out.height=gl.height;const x=out.getContext('2d');
  const vw=vid.videoWidth,vh=vid.videoHeight;if(vw){const s=Math.max(out.width/vw,out.height/vh),dw=vw*s,dh=vh*s;x.save();if(facing==='user'){x.translate(out.width,0);x.scale(-1,1)}x.drawImage(vid,(out.width-dw)/2,(out.height-dh)/2,dw,dh);x.restore()}
  x.drawImage(gl,0,0);x.drawImage(ov,0,0);
- out.toBlob(b=>{busy=false;lastBlob=b;$('resImg').src=URL.createObjectURL(b);$('res').hidden=false;$('resShare').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([b],'x.jpg',{type:'image/jpeg'})]}))},'image/jpeg',.92)}
+ out.toBlob(b=>{busy=false;showResult(b)},'image/jpeg',.92)}
+function showResult(b,id){lastBlob=b;if(id)opts={...(opts||{}),id};$('resImg').src=URL.createObjectURL(b);$('resTip').textContent='Нажми «Сохранить» или удерживай фото пальцем.';$('res').hidden=false;$('resShare').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([b],'x.jpg',{type:'image/jpeg'})]}))}
 let lastBlob=null;
 $('shutter').onclick=snap;
 $('camClose').onclick=close;
 $('camFlip').onclick=async()=>{facing=facing==='user'?'environment':'user';try{await startCam()}catch(e){}};
-$('resAgain').onclick=()=>{$('res').hidden=true};
+$('resAgain').onclick=()=>{$('res').hidden=true;if($('cam').hidden&&window.ARPhoto&&opts)ARPhoto.start(ARPhoto.last)};
 $('resSave').onclick=()=>{if(!lastBlob)return;const a=document.createElement('a');a.href=URL.createObjectURL(lastBlob);a.download='english-decade-'+(opts?opts.id:'photo')+'.jpg';document.body.appendChild(a);a.click();a.remove();$('resTip').textContent='Фото сохранено в «Загрузки». Если нет — нажми на фото и удерживай.'};
 $('resShare').onclick=async()=>{try{await navigator.share({files:[new File([lastBlob],'english-decade.jpg',{type:'image/jpeg'})],title:'English Decade'})}catch(e){}};
-window.MagicCam={open,close};
+window.MagicCam={open,close,showResult,loadLibs};
 })();
