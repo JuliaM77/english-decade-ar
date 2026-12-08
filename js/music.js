@@ -30,5 +30,9 @@ function tick(hi){if(!ctx())return;const out=bus();tone(out,freq(hi?'C7':'G6'),a
 function shutter(){if(!ctx())return;const out=bus(),t=ac.currentTime+.01;bell(out,t,.25);bell(out,t+.05,.2);['G5','C6','E6','G6'].forEach((n,i)=>tone(out,freq(n),t+.08+i*.05,.5,.12))}
 function setMuted(v){muted=v;try{localStorage.setItem('nyq-mute',v?'1':'0')}catch(e){}if(master)master.gain.value=v?0:.55}
 function duck(on){if(master&&!muted)master.gain.setTargetAtTime(on?.15:.55,ac.currentTime,.15)}
-window.Music={duck,play,stop,fanfare,wrong,tick,shutter,setMuted,get muted(){return muted},unlock:ctx};
+const vbuf={};let vsrc=null;
+function loadVoice(name){if(!ctx())return Promise.reject();return vbuf[name]||(vbuf[name]=fetch('audio/'+name+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((res,rej)=>ac.decodeAudioData(b,res,rej))).catch(e=>{delete vbuf[name];throw e}))}
+async function voice(name){if(muted)return;const b=await loadVoice(name);stopVoice();const s=ac.createBufferSource();s.buffer=b;const g=ac.createGain();g.gain.value=1.15;s.connect(g);g.connect(ac.destination);duck(true);s.onended=()=>{if(vsrc===s){vsrc=null;duck(false)}};vsrc=s;s.start()}
+function stopVoice(){if(vsrc){try{vsrc.stop()}catch(e){}vsrc=null;duck(false)}}
+window.Music={voice,loadVoice,stopVoice,duck,play,stop,fanfare,wrong,tick,shutter,setMuted,get muted(){return muted},unlock:ctx};
 })();

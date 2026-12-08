@@ -21,7 +21,7 @@ function pick(g){if(!voices.length)load();return voices.slice().sort((a,b)=>scor
 let audio=null;
 function say(text,l){if(!ok||(window.Music&&Music.muted))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text),v=pick(l.g);u.lang=v?v.lang:'en-US';if(v)u.voice=v;u.pitch=l.p;u.rate=l.r;
  u.onstart=()=>window.Music&&Music.duck(true);u.onend=u.onerror=()=>window.Music&&Music.duck(false);speechSynthesis.speak(u)}
-function playFile(id,fallback){if(window.Music&&Music.muted)return;stop();const a=new Audio('audio/'+id+'.mp3');audio=a;a.onplay=()=>window.Music&&Music.duck(true);a.onended=()=>window.Music&&Music.duck(false);a.onerror=fallback;a.play().catch(fallback)}
-function stop(){if(ok)speechSynthesis.cancel();if(audio){audio.pause();audio=null}}
-window.Speech={hero(id){const l=LINES[id];if(!l)return;if(window.HAS_AUDIO)playFile(id,()=>say(l.t,l));else say(l.t,l)},cheese(id){const l=LINES[id]||{g:'m',p:1,r:1};if(window.HAS_AUDIO)playFile(id+'-cheese',()=>say('Say cheese!',l));else say('Say cheese!',l)},stop,ok};
+function playFile(id,fallback){if(window.Music&&Music.muted)return;stop();if(!window.Music){fallback();return}Music.voice(id).catch(fallback)}
+function stop(){if(ok)speechSynthesis.cancel();window.Music&&Music.stopVoice&&Music.stopVoice()}
+window.Speech={hero(id){const l=LINES[id];if(!l)return;if(window.HAS_AUDIO)playFile(id,()=>say(l.t,l));else say(l.t,l)},cheese(id){const l=LINES[id]||{g:'m',p:1,r:1};if(window.HAS_AUDIO)playFile(id+'-cheese',()=>say('Say cheese!',l));else say('Say cheese!',l)},stop,ok,preload(id){if(window.HAS_AUDIO&&window.Music){Music.loadVoice(id).catch(()=>{});Music.loadVoice(id+'-cheese').catch(()=>{})}}};
 })();

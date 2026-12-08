@@ -8,3 +8,7 @@
 
 Animations of Santa and the Kenney models were added for this project.
 Melodies are traditional Christmas songs in the public domain.
+
+# Voices
+
+Hero voices were synthesised with Piper (MIT) using the en-us-ryan-high and en-us-libritts-high voice models.

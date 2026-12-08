@@ -236,6 +236,7 @@ model-viewer[ar-status="session-started"] .arcap{display:block}
 
 <script src="js/music.js"></script>
 <script src="js/captions.js"></script>
+<script>window.HAS_AUDIO=true</script>
 <script src="js/speech.js"></script>
 <script>
 {
@@ -268,7 +269,7 @@ $('form').onsubmit=e=>{e.preventDefault();Music.unlock();const v=norm($('ans').v
  if(tries>=2)shown=Math.max(shown,Math.min(tries-1,q.w.replace(/ /g,'').length-1));$('blanks').textContent=blanks();const c=$('quest');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')};
 const mv=$('mv');
 function win(){const q=cur();if(!done.includes(q.id)){done.push(q.id);try{localStorage.setItem('nyq-done',JSON.stringify(done))}catch(e){}}dots();
- Music.fanfare();Music.play(q.id,1.7);setTimeout(()=>{if(cur()===q)Speech.hero(q.id)},1900);
+ Music.fanfare();Speech.preload(q.id);Music.play(q.id,1.7);setTimeout(()=>{if(cur()===q)Speech.hero(q.id)},1900);
  $('quest').hidden=true;$('winT').textContent=['Well done!','Super!','Great job!','Excellent!'][Math.floor(Math.random()*4)];
  $('say').textContent='';const b=document.createElement('b');b.textContent=q.show+'!';$('say').append('It\'s ',b,' '+q.s);
  mv.src='models/'+q.id+'.glb';window.ARPhoto&&ARPhoto.prefetch(q.id);$('capBig').textContent=q.from+' wishes you a Happy New Year and a wonderful English Decade!';
