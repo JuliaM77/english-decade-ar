@@ -78,6 +78,14 @@ model-viewer[ar-status="session-started"] .arcap{display:block}
 .gv{font-family:'Great Vibes',cursive!important;font-weight:400!important;color:#ffd86b;font-size:46px!important}
 .xrcap .b,.arcap .b{text-align:center;background:linear-gradient(transparent,#0f4a28cc 30%,#780e1ce6)!important}
 .xrcap .b span,.arcap .b span{color:#fff!important}
+.teach{display:block;margin:0 auto 40px;background:none;color:var(--mut);text-decoration:underline;font-size:14px;min-height:44px}
+.tm{position:fixed;inset:0;z-index:50;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px}
+.tbox{background:var(--card);border:2px solid #ffffff22;border-radius:20px;padding:20px;max-width:380px;width:100%}
+.tbox h3{margin:0 0 6px;font-size:22px}.tbox p{margin:0 0 12px;font-size:15px;color:var(--mut)}
+.tbox input[type=password]{width:100%;font-size:20px;padding:10px 14px;border-radius:14px;border:3px solid var(--gold);background:#0c1a3d;color:var(--ink);min-height:52px}
+.tchk{display:flex;gap:8px;align-items:center;margin:12px 0 4px;font-size:15px;min-height:44px}.tchk input{width:22px;height:22px}
+.terr{color:#ff8a92!important;min-height:22px;margin:4px 0 8px!important}
+.tbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tbtns button{background:#ffffff22;color:#fff}.tbtns .tok{background:var(--red)}
 .cam{position:fixed;inset:0;z-index:20;background:#000;overflow:hidden;touch-action:none}
 .cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%}
 .cam video{object-fit:cover}.cam video.mirror{transform:scaleX(-1)}
@@ -153,7 +161,18 @@ model-viewer[ar-status="session-started"] .arcap{display:block}
     <input id="schoolIn" maxlength="40" placeholder="School № 1, 5 «A»">
   </label>
   <input type="file" id="fileG" accept="image/*" hidden>
+  <button class="teach" id="teach" type="button">Для учителя</button>
 </main>
+<section class="tm" id="tm" hidden aria-label="Для учителя">
+  <form class="tbox" id="tform" autocomplete="off">
+    <h3>Для учителя</h3>
+    <p>Начать квест заново на этом телефоне: все отгаданные загадки сбросятся.</p>
+    <input id="tpass" type="password" inputmode="numeric" placeholder="Пароль" aria-label="Пароль учителя">
+    <label class="tchk"><input type="checkbox" id="tschool"> Стереть и подпись школы</label>
+    <p class="terr" id="terr" aria-live="polite"></p>
+    <div class="tbtns"><button type="button" id="tcancel">Отмена</button><button type="submit" class="tok">Сбросить</button></div>
+  </form>
+</section>
 
 <section class="xr" id="xr" hidden aria-label="AR">
   <div class="xrcap" id="xrCap" hidden><div class="t">ENGLISH DECADE 2026</div><div class="b"><strong class="gv">Merry Christmas!</strong><span id="xrWord"></span></div></div>
@@ -236,6 +255,11 @@ $('frame').onclick=()=>$('fileG').click();
 $('fileG').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const img=new Image();img.onload=()=>{const s=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight));pc.width=Math.round(img.naturalWidth*s);pc.height=Math.round(img.naturalHeight*s);px.drawImage(img,0,0,pc.width,pc.height);drawCaptions(px,pc.width,pc.height,capInfo());pc.toBlob(b=>edBlob=b,'image/jpeg',.92);$('ed').classList.add('show')};img.src=URL.createObjectURL(f)};
 $('edBack').onclick=()=>$('ed').classList.remove('show');
 $('edSave').onclick=()=>{if(!edBlob)return;const a=document.createElement('a');a.href=URL.createObjectURL(edBlob);a.download='english-decade-'+cur().id+'.jpg';document.body.appendChild(a);a.click();a.remove()};
+$('teach').onclick=()=>{$('tpass').value='';$('terr').textContent='';$('tm').hidden=false;$('tpass').focus()};
+$('tcancel').onclick=()=>{$('tm').hidden=true};
+$('tform').onsubmit=e=>{e.preventDefault();if($('tpass').value.trim()!=='2026'){$('terr').textContent='Неверный пароль';return}
+ done=[];try{localStorage.removeItem('nyq-done');if($('tschool').checked){localStorage.removeItem('nyq-school');school='';$('schoolIn').value=''}}catch(e){}
+ $('tm').hidden=true;location.hash=Q[0].id;show(0);$('fb').textContent='';window.scrollTo(0,0)};
 function route(){const i=Q.findIndex(q=>q.id===location.hash.slice(1));show(i>=0?i:Math.max(0,Q.findIndex(q=>!done.includes(q.id))))}
 addEventListener('hashchange',route);route();
 document.fonts&&(document.fonts.load('700 40px Fredoka'),document.fonts.load('80px "Great Vibes"'));
