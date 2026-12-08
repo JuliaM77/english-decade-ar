@@ -32,10 +32,11 @@ function stop(){if(session)session.end()}
 function frame(t,f){const dt=clock.getDelta();if(mixer)mixer.update(dt);
  const ref=R.xr.getReferenceSpace();
  if(f&&hitSrc&&!placed){const hits=f.getHitTestResults(hitSrc);if(hits.length){const p=hits[0].getPose(ref);reticle.visible=true;reticle.matrix.fromArray(p.transform.matrix);msg('Нажми «Поставить героя» — он встанет на жёлтый круг')}else{reticle.visible=false;msg('Медленно поводи телефоном над полом…')}}
+ if(placed&&hero){const c=new THREE.Vector3();R.xr.getCamera(cam).getWorldPosition(c);const want_=Math.atan2(c.x-hero.position.x,c.z-hero.position.z);let d=want_-hero.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));hero.rotation.set(0,hero.rotation.y+d*Math.min(1,dt*6),0)}
  R.render(scene,cam);
  if(want&&f){want=false;try{capture(f,ref)}catch(e){console.error(e);busy=false;msg('Не получилось сделать фото. Сделай скриншот экрана.')}}}
 function place(){if(!reticle.visible)return;const p=new THREE.Vector3().setFromMatrixPosition(reticle.matrix);hero.position.copy(p);
- const c=new THREE.Vector3();R.xr.getCamera(cam).getWorldPosition(c);hero.lookAt(c.x,p.y,c.z);hero.visible=true;
+ const c=new THREE.Vector3();R.xr.getCamera(cam).getWorldPosition(c);hero.rotation.set(0,Math.atan2(c.x-p.x,c.z-p.z),0);hero.visible=true;
  shadow.position.copy(p).add(new THREE.Vector3(0,.002,0));const b=new THREE.Box3().setFromObject(hero),sz=b.getSize(new THREE.Vector3());shadow.scale.set(Math.max(sz.x,sz.z)*1.3,1,Math.max(sz.x,sz.z)*1.3);shadow.visible=true;
  placed=true;reticle.visible=false;msg('');$('xrPlace').hidden=true;$('xrShot').hidden=false;$('xrSize').hidden=false;$('xrMove').hidden=false;$('xrCap').hidden=false;
  window.Speech&&Speech.hero(opts.id)}
