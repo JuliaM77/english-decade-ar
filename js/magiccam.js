@@ -12,7 +12,7 @@ async function startCam(){if(stream)stream.getTracks().forEach(t=>t.stop());
  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1920},height:{ideal:1080}},audio:false});
  vid.srcObject=stream;vid.classList.toggle('mirror',facing==='user');await vid.play().catch(()=>{})}
 function shadowTex(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
-function initGL(){R=new THREE.WebGLRenderer({canvas:gl,alpha:true,antialias:true,preserveDrawingBuffer:true});R.setClearColor(0,0);
+function initGL(){R=new THREE.WebGLRenderer({canvas:gl,alpha:true,antialias:true,preserveDrawingBuffer:true});R.setClearColor(0,0);R.outputEncoding=THREE.sRGBEncoding;
  scene=new THREE.Scene();const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture;scene.environment.encoding=THREE.LinearEncoding;
  scene.add(new THREE.HemisphereLight('#ffffff','#445566',.6));const d=new THREE.DirectionalLight('#ffffff',.8);d.position.set(300,800,900);scene.add(d);
  cam=new THREE.OrthographicCamera(0,1,1,0,-5000,5000);cam.position.z=2000;
@@ -21,7 +21,7 @@ function loadHero(id){return new Promise((res,rej)=>new THREE.GLTFLoader().load(
 async function open(o){opts=o;$('cam').hidden=false;document.body.classList.add('noscroll');$('camMsg').textContent='Включаю камеру…';$('camMsg').hidden=false;
  try{await loadLibs();if(!R)initGL();size();
   if(hero)scene.remove(hero);hero=await loadHero(o.id);const box=new THREE.Box3().setFromObject(hero);hero.userData.h=box.max.y-box.min.y;scene.add(hero);
-  st={x:.66,y:.8,h:{present:.24,penguin:.38,candycane:.42,gingerbread:.36}[o.id]||.5,rot:-.35};
+  st={x:.66,y:.8,h:{present:.24,nutcracker:.45,candycane:.42,gingerbread:.4,reindeer:.5,tree:.55}[o.id]||.5,rot:-.35};
   await startCam();$('camMsg').hidden=true;setTimeout(()=>window.Speech&&Speech.hero(o.id),600)}
  catch(e){$('camMsg').textContent='Не получилось включить камеру. Разреши доступ к камере для этого сайта (значок замка в адресной строке) и попробуй ещё раз.';}
  flakes=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*3,s:.0006+Math.random()*.0015,w:Math.random()*6}));

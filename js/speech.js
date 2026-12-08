@@ -6,7 +6,7 @@ const LINES={
  reindeer:{p:1.2,r:1,t:'Hello! I am Rudolph the reindeer. I can fly in the sky! Merry Christmas and Happy English Decade!'},
  tree:{p:1,r:.92,t:'Hello! I am the Christmas tree. Look at my lights and my star! Happy New Year and Happy English Decade!'},
  present:{p:1.5,r:1.05,t:'Surprise! I am a present for you! Merry Christmas! Happy English Decade!'},
- penguin:{p:1.6,r:1.08,t:'Hi there! I am a penguin. I love snow and ice! Happy English Decade and Merry Christmas!'},
+ nutcracker:{p:.9,r:.95,t:'Attention! I am the Nutcracker, a brave toy soldier! Merry Christmas and Happy English Decade!'},
  gingerbread:{p:1.8,r:1.12,t:'Run, run, as fast as you can! I am the Gingerbread Man! Happy English Decade!'},
  candycane:{p:1.4,r:1,t:'Hello! I am a candy cane. I am sweet, red and white! Merry Christmas and Happy English Decade!'}
 };

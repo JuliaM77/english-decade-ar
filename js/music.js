@@ -6,7 +6,7 @@ const MEL={
  tree:{bpm:110,bells:0,n:'D5:1 G5:.75 G5:.25 G5:1.5 A5:.5 B5:.75 B5:.25 B5:1.5 B5:.5 A5:.5 B5:.5 C6:1 F#5:1 A5:1 G5:2 R:1'}, // O Christmas Tree
  snowman:{bpm:170,bells:1,n:'G5:1.5 F5:.5 E5:1 D5:1 C5:1 D5:1 E5:1 C5:1 D5:.5 E5:.5 F5:.5 D5:.5 E5:1.5 D5:.5 C5:1 B4:1 C5:2 R:1'}, // Deck the Halls
  present:{bpm:120,bells:0,n:'C6:1 B5:.75 A5:.25 G5:1.5 F5:.5 E5:1 D5:1 C5:1.5 G5:.5 A5:1.5 A5:.5 B5:1.5 B5:.5 C6:3 R:1'}, // Joy to the World
- penguin:{bpm:160,bells:1,n:'G4:1 G4:1 G4:1 A4:1 G4:1 G4:1 D4:2 E4:1 D4:1 E4:1 F#4:1 G4:2 G4:2 R:1'}, // Good King Wenceslas
+ nutcracker:{bpm:160,bells:1,n:'G4:1 G4:1 G4:1 A4:1 G4:1 G4:1 D4:2 E4:1 D4:1 E4:1 F#4:1 G4:2 G4:2 R:1'}, // Good King Wenceslas
  gingerbread:{bpm:170,bells:1,n:'B4:1 B4:1 B4:1 B4:1 A4:1 A4:1 A4:2 G4:1 G4:1 G4:1 G4:1 B4:4 D5:1 D5:1 D5:1 D5:1 C5:1 C5:1 C5:2 B4:1 B4:1 B4:1 B4:1 A4:4 R:1'}, // Jolly Old Saint Nicholas
  candycane:{bpm:130,bells:0,n:'G5:1.5 A5:.5 G5:1 E5:3 G5:1.5 A5:.5 G5:1 E5:3 D6:2 D6:1 B5:3 C6:2 C6:1 G5:3 R:1'} // Silent Night
 };

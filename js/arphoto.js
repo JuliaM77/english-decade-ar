@@ -6,7 +6,7 @@ let session=null,R=null,scene,cam,hero=null,mixer=null,clock=null,reticle,shadow
 const supported=(async()=>{try{return !!(navigator.xr&&await navigator.xr.isSessionSupported('immersive-ar'))}catch(e){return false}})();
 function msg(t){$('xrMsg').textContent=t;$('xrMsg').hidden=!t}
 function shadowTex(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(0,0,0,.5)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
-function init(){R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.xr.enabled=true;R.setPixelRatio(1);R.setSize(innerWidth,innerHeight);
+function init(){R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.xr.enabled=true;R.outputEncoding=THREE.sRGBEncoding;R.setPixelRatio(1);R.setSize(innerWidth,innerHeight);
  R.domElement.style.cssText='position:fixed;inset:0;display:none';document.body.appendChild(R.domElement);
  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.01,50);
  const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture;
