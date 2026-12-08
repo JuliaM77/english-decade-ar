@@ -2,28 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>New Year AR Quest · English Decade</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="module" src="js/model-viewer.min.js"></script>
 <style>
-:root{--bg:#0c1a3d;--card:#16285a;--ink:#f3f6ff;--mut:#aab8e6;--red:#e63946;--grn:#18a558;--gold:#ffcf33;--snow:#ffffff}
-html{background:#0c1a3d}
+:root{--bg:#0c1a3d;--card:#16285a;--ink:#f3f6ff;--mut:#aab8e6;--red:#e63946;--grn:#18a558;--gold:#ffcf33}
+html{background:var(--bg)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg) radial-gradient(circle at 20% 0,#1d3a8a 0,transparent 55%);color:var(--ink);font:17px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body.noscroll{overflow:hidden}
 button,input{font:inherit}
 button{cursor:pointer;border:0;border-radius:16px;min-height:50px;padding:10px 18px;font-weight:600}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .wrap{max-width:620px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* snow */
 .snow{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(2px 2px at 20px 30px,#fff8,transparent),radial-gradient(3px 3px at 120px 80px,#fff6,transparent),radial-gradient(2px 2px at 200px 150px,#fff9,transparent),radial-gradient(2px 2px at 300px 40px,#fff5,transparent);background-size:340px 220px;animation:fall 14s linear infinite}
 @keyframes fall{to{background-position:0 220px}}
 main,header{position:relative;z-index:1}
 header{padding:22px 0 8px;text-align:center}
 .tag{display:inline-block;background:var(--gold);color:#13204a;font-weight:700;border-radius:99px;padding:4px 14px;font-size:14px}
+.mute{position:absolute;right:16px;top:16px;min-height:44px;padding:6px 14px;background:#ffffff1c;color:#fff;font-size:15px}
 h1{margin:10px 0 4px;font-size:clamp(34px,9vw,50px);line-height:1.05}
 h1 span{color:var(--red)}
 .sub{margin:0;color:var(--mut)}
@@ -42,42 +43,55 @@ h1 span{color:var(--red)}
 .hint{background:none;color:var(--gold);text-decoration:underline;padding:6px 0;min-height:44px}
 .fb{min-height:28px;margin:8px 0 0;font-weight:600;color:#ff8a92}
 .shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-/* win */
 .win{text-align:center;background:linear-gradient(180deg,#b3202b,#7d1620);border-color:#ffffff22}
 .win h2{margin:0;font-size:36px;line-height:1.05;color:var(--gold)}
 .say{font-size:20px;margin:6px 0 4px}.say b{color:var(--gold)}
-.small{font-size:14px;opacity:.85;margin:0 0 12px}
-model-viewer{width:100%;height:340px;background:radial-gradient(circle at 50% 70%,#ffffff2a,transparent 65%);border-radius:20px;--poster-color:transparent}
-.arBtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border-radius:16px;background:var(--gold);color:#13204a;font-weight:700;font-size:19px;margin:12px 0 6px}
-.arIn{position:absolute;left:12px;right:12px;bottom:12px;width:auto;margin:0;box-shadow:0 6px 18px #0006}
-.steps{text-align:left;margin:8px 0 14px;padding-left:1.4em;font-size:16px}.steps li{margin:4px 0}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.w{background:#fff;color:#7d1620}.y{background:var(--gold);color:#13204a}
+.small{font-size:15px;opacity:.9;margin:6px 0 4px}
+model-viewer{width:100%;height:330px;background:radial-gradient(circle at 50% 70%,#ffffff2a,transparent 65%);border-radius:20px}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border-radius:18px;background:var(--gold);color:#13204a;font-weight:700;font-size:21px;margin:12px 0 4px;box-shadow:0 6px 0 #c99a12}
+.big:active{transform:translateY(3px);box-shadow:0 3px 0 #c99a12}
+.arIn{position:absolute;left:12px;right:12px;bottom:12px;min-height:46px;background:#fff;color:#7d1620;font-size:16px;box-shadow:0 4px 14px #0005}
+details{background:#0003;border-radius:14px;padding:4px 14px;margin:12px 0 4px;text-align:left}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.steps{margin:4px 0 10px;padding-left:1.4em;font-size:15px}.steps li{margin:3px 0}
+.w{background:#fff;color:#7d1620;width:100%;margin-bottom:10px}
 .ghost{width:100%;margin-top:10px;background:#ffffff22;color:#fff}
-.noar{background:#0007;border-radius:14px;padding:10px 12px;font-size:15px;margin:8px 0}
-/* AR overlay captions (visible only inside AR on Android/Chrome) */
-.arcap{display:none;position:absolute;inset:0;pointer-events:none;font-family:Fredoka,sans-serif}
+.arcap{display:none;position:absolute;inset:0;pointer-events:none}
 model-viewer[ar-status="session-started"] .arcap{display:block}
 .arcap .t{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;background:var(--gold);color:#13204a;font-weight:700;border-radius:99px;padding:6px 16px;font-size:20px}
-.arcap .st{position:absolute;top:calc(64px + env(safe-area-inset-top));right:14px;width:96px;height:96px;border-radius:50%;background:var(--red);border:5px solid #fff;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;line-height:1.05;font-size:17px;transform:rotate(12deg)}
 .arcap .b{position:absolute;left:0;right:0;bottom:0;padding:60px 18px calc(22px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#0b1446dd 40%);color:#fff}
-.arcap .b strong{display:block;font-size:30px;line-height:1.1}.arcap .b span{color:var(--gold);font-size:18px}
+.arcap .b small{color:var(--gold);font-size:15px;display:block}.arcap .b strong{display:block;font-size:34px;line-height:1.1}.arcap .b span{color:var(--gold);font-size:17px}
 .school{display:block;margin:6px 0 30px;font-size:15px;color:var(--mut)}
 .school input{width:100%;margin-top:4px;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid #ffffff22;background:var(--card);color:var(--ink);min-height:46px}
-/* editor */
-.ed{position:fixed;inset:0;background:#05081c;color:#fff;display:none;flex-direction:column;z-index:10}
+.cam{position:fixed;inset:0;z-index:20;background:#000;overflow:hidden;touch-action:none}
+.cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%}
+.cam video{object-fit:cover}.cam video.mirror{transform:scaleX(-1)}
+.cambot{position:absolute;left:12px;right:12px;bottom:calc(166px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;z-index:3;pointer-events:none}
+.cambot button{pointer-events:auto;min-height:48px;padding:6px 14px;background:#000b;color:#fff;font-size:15px;border:1px solid #fff5}
+.camMsg{position:absolute;left:20px;right:20px;top:40%;background:#000c;color:#fff;border-radius:16px;padding:16px;text-align:center;z-index:4}
+.shutter{position:absolute;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);width:84px;height:84px;border-radius:50%;background:#fff;border:7px solid var(--gold);z-index:3;box-shadow:0 4px 20px #0008;padding:0}
+.shutter:active{transform:translateX(-50%) scale(.92)}
+.camtip{position:absolute;left:0;right:0;bottom:calc(250px + env(safe-area-inset-bottom));text-align:center;color:#fff;font-size:14px;text-shadow:0 1px 4px #000;margin:0;z-index:3;pointer-events:none}
+.cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:160px;font-weight:700;color:#fff;text-shadow:0 4px 30px #000a;z-index:5;pointer-events:none}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:6}.flash.go{animation:fl .5s}@keyframes fl{0%{opacity:1}100%{opacity:0}}
+.res{position:fixed;inset:0;z-index:30;background:#05081cf2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:10px}
+.res img{max-width:100%;max-height:66vh;border-radius:14px;box-shadow:0 10px 40px #000}
+.res .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:460px}
+.res .y{background:var(--gold);color:#13204a}.res .wb{background:#fff;color:#13204a}
+.res p{color:#cfd8ff;font-size:14px;margin:0;text-align:center}
+.ed{position:fixed;inset:0;background:#05081c;color:#fff;display:none;flex-direction:column;z-index:25}
 .ed.show{display:flex}
 .cv{flex:1;display:flex;align-items:center;justify-content:center;padding:8px;min-height:0}
-.cv canvas,.cv img{max-width:100%;max-height:100%;touch-action:none;border-radius:10px;display:block}
-.ctl{padding:10px 16px 16px;display:grid;gap:8px;max-width:620px;width:100%;margin:0 auto}
-.ctl label{display:grid;grid-template-columns:5.5em 1fr;align-items:center;font-size:15px}
-.ctl input[type=range]{width:100%;height:32px;accent-color:var(--gold)}
-.tip{font-size:14px;opacity:.8;margin:0;text-align:center}
+.cv canvas{max-width:100%;max-height:100%;border-radius:10px;display:block}
+.ctl{padding:10px 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px;width:100%;margin:0 auto}
+.ctl p{grid-column:1/-1;font-size:14px;opacity:.8;margin:0;text-align:center}
+.ctl button{margin:0}
 </style>
 </head>
 <body>
 <div class="snow"></div>
 <header class="wrap">
+  <button class="mute" id="mute" type="button">♪ Музыка</button>
   <span class="tag">ENGLISH DECADE 2026</span>
   <h1>New Year <span>AR</span> Quest</h1>
   <p class="sub">Отгадай загадку — и герой придёт к тебе в рекреацию!</p>
@@ -100,112 +114,107 @@ model-viewer[ar-status="session-started"] .arcap{display:block}
   <section class="card win" id="win" hidden aria-live="polite">
     <h2 id="winT">Well done!</h2>
     <p class="say" id="say"></p>
-    <model-viewer id="mv" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" camera-controls auto-rotate shadow-intensity="1" touch-action="pan-y" interaction-prompt="none" alt="3D персонаж">
-      <button slot="ar-button" class="arBtn arIn">Поставить в рекреации (AR)</button>
-      <div class="arcap"><div class="t">ENGLISH DECADE 2026</div><div class="st" id="capSt">MERRY<br>CHRIST-<br>MAS!</div><div class="b"><strong id="capBig"></strong><span id="capSmall"></span></div></div>
+    <model-viewer id="mv" autoplay ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" camera-controls auto-rotate shadow-intensity="1" touch-action="pan-y" interaction-prompt="none" alt="3D герой">
+      <button slot="ar-button" class="arIn">Настоящий AR — герой на полу</button>
+      <div class="arcap"><div class="t">ENGLISH DECADE 2026</div><div class="b"><small>I GUESSED THE WORD</small><strong id="capBig"></strong><span>Merry Christmas &amp; Happy English Decade!</span></div></div>
     </model-viewer>
-    <p class="noar" id="noar" hidden>На этом телефоне AR не открывается. Не беда: нажми «Фото с героем» — герой появится на твоём фото.</p>
-    <ol class="steps">
-      <li>Нажми жёлтую кнопку и разреши камеру.</li>
-      <li>Медленно поводи телефоном над полом.</li>
-      <li>Герой встанет в рекреации в полный рост! Двигай его пальцем.</li>
-      <li>Встань рядом — пусть друг сделает <b>скриншот</b>.</li>
-    </ol>
-    <div class="btns">
-      <button class="w" id="frame">Надписи на фото</button>
-      <button class="y" id="selfie">Фото с героем</button>
-    </div>
-    <button class="ghost" id="next">Следующая загадка →</button>
+    <button class="ghost" id="listen" type="button" style="margin:10px 0 0">🔊 Послушать, что говорит герой</button>
+    <button class="big" id="magic" type="button">📸 Сфотографироваться с героем</button>
+    <p class="small">Откроется камера, герой встанет рядом. Двигай его пальцем, нажми круглую кнопку — фото с надписями готово!</p>
+    <details>
+      <summary>Фото в настоящем AR (герой стоит на полу)</summary>
+      <ol class="steps">
+        <li>Нажми белую кнопку «Настоящий AR» на картинке с героем.</li>
+        <li>Поводи телефоном над полом — герой встанет в полный рост.</li>
+        <li>Сделай <b>скриншот</b> (кнопки «питание» + «громкость вниз»).</li>
+        <li>Вернись сюда и добавь надписи на скриншот:</li>
+      </ol>
+      <button class="w" id="frame" type="button">Добавить надписи на скриншот</button>
+    </details>
+    <button class="ghost" id="next" type="button">Следующая загадка →</button>
   </section>
 
   <label class="school">Подпись на фото (школа, класс):
     <input id="schoolIn" maxlength="40" placeholder="School № 1, 5 «A»">
   </label>
   <input type="file" id="fileG" accept="image/*" hidden>
-  <input type="file" id="fileC" accept="image/*" capture="user" hidden>
 </main>
 
-<section class="ed" id="ed" aria-label="Фото">
-  <div class="cv"><canvas id="pc"></canvas><img id="out" alt="Готовое фото" hidden></div>
-  <div class="ctl" id="ctl1">
-    <div id="mctl"><p class="tip">Двигай героя пальцем. Двумя пальцами — размер.</p>
-    <label>Размер<input type="range" id="sz" min="15" max="120" value="60"></label></div>
-    <div class="btns"><button class="w" id="back">Назад</button><button class="y" id="done">Готово!</button></div>
-  </div>
-  <div class="ctl" id="ctl2" hidden>
-    <p class="tip">Нажми на фото и удерживай → «Скачать изображение». Или сделай скриншот.</p>
-    <div class="btns"><button class="w" id="edit">Изменить</button><button class="y" id="close">Закрыть</button></div>
-  </div>
+<section class="cam" id="cam" hidden aria-label="Волшебная камера">
+  <video id="vid" playsinline muted autoplay></video>
+  <canvas id="gl"></canvas>
+  <canvas id="ov"></canvas>
+  <div class="cambot"><button id="camClose" type="button">✕ Закрыть</button><button id="camFlip" type="button">⟲ Селфи</button></div>
+  <p class="camtip">Двигай героя пальцем · двумя пальцами — размер и поворот</p>
+  <button class="shutter" id="shutter" type="button" aria-label="Сфотографировать"></button>
+  <div class="camMsg" id="camMsg" hidden></div>
+  <div class="cd" id="cd" hidden></div>
+  <div class="flash" id="flash"></div>
+</section>
+<section class="res" id="res" hidden aria-label="Готовое фото">
+  <img id="resImg" alt="Фото с героем">
+  <p id="resTip">Нажми «Сохранить» или удерживай фото пальцем.</p>
+  <div class="btns"><button class="y" id="resSave" type="button">Сохранить</button><button class="wb" id="resShare" type="button">Отправить</button></div>
+  <div class="btns"><button class="wb" id="resAgain" type="button">Ещё фото</button><button class="wb" id="resDone" type="button">Готово</button></div>
+</section>
+<section class="ed" id="ed" aria-label="Надписи на фото">
+  <div class="cv"><canvas id="pc"></canvas></div>
+  <div class="ctl"><p>Надписи добавлены! Нажми «Сохранить».</p><button class="w" id="edBack" type="button">Назад</button><button class="big" id="edSave" type="button">Сохранить</button></div>
 </section>
 
+<script src="js/music.js"></script>
+<script src="js/captions.js"></script>
+<script src="js/speech.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const Q=[
- {id:'santa',w:'santa',a:['santa','santaclaus','fatherchristmas','santaklaus','santaclause'],r:'I have a red coat and a long white beard. I bring presents on Christmas night. Ho-ho-ho!',ru:'Красная шуба, белая борода, приносит подарки.',big:'I met SANTA CLAUS!',s:'Ho-ho-ho! Merry Christmas!'},
- {id:'snowman',w:'snowman',a:['snowman','snowmen'],r:'I am made of snow. I have a carrot nose. I melt in the sun!',ru:'Сделан из снега, нос — морковка.',big:'I found a SNOWMAN!',s:'He is white and cold.'},
- {id:'reindeer',w:'reindeer',a:['reindeer','deer','raindeer','rudolph'],r:'I have big antlers and a red nose. I pull Santa\'s sleigh in the sky.',ru:'Везёт сани Санты, на голове рога.',big:'I found a REINDEER!',s:'It can fly in the sky!'},
- {id:'tree',w:'christmas tree',a:['christmastree','tree','newyeartree','firtree','xmastree'],r:'I am green. At New Year I stand in your home with toys and lights on me.',ru:'Зелёная, на неё вешают игрушки.',big:'I found a CHRISTMAS TREE!',s:'It is green and bright.'},
- {id:'present',w:'present',a:['present','gift','presents','gifts','giftbox'],r:'I am a box with a bow. You find me under the tree. What is inside?',ru:'Коробка с бантом под ёлкой.',big:'I found a PRESENT!',s:'I love presents!'},
- {id:'penguin',w:'penguin',a:['penguin','pinguin'],r:'I am a black and white bird. I can\'t fly, but I can swim. I live where it is very cold.',ru:'Чёрно-белая птица, не летает, но плавает.',big:'I found a PENGUIN!',s:'It lives in the cold.'},
- {id:'gingerbread',w:'gingerbread man',a:['gingerbreadman','gingerbread','gingerman','cookie','gingerbreadcookie'],r:'I am a sweet cookie man. I am brown. Run, run, as fast as you can!',ru:'Печенье-человечек, коричневый, сладкий.',big:'I met the GINGERBREAD MAN!',s:'Run, run, as fast as you can!'},
- {id:'candycane',w:'candy cane',a:['candycane','candy','candystick','cane'],r:'I am a sweet stick. I am red and white. I look like the letter J.',ru:'Красно-белая сладкая палочка, похожа на букву J.',big:'I found a CANDY CANE!',s:'It is red, white and sweet.'}
+ {id:'santa',w:'santa',show:'SANTA CLAUS',a:['santa','santaclaus','fatherchristmas','santaklaus','santaclause'],r:'I have a red coat and a long white beard. I bring presents on Christmas night. Ho-ho-ho!',ru:'Красная шуба, белая борода, приносит подарки.',s:'Ho-ho-ho! Merry Christmas!'},
+ {id:'snowman',w:'snowman',show:'SNOWMAN',a:['snowman','snowmen'],r:'I am made of snow. I have a carrot nose. I melt in the sun!',ru:'Сделан из снега, нос — морковка.',s:'He is white and cold.'},
+ {id:'reindeer',w:'reindeer',show:'REINDEER',a:['reindeer','deer','raindeer','rudolph'],r:'I have big antlers and a red nose. I pull Santa\'s sleigh in the sky.',ru:'Везёт сани Санты, на голове рога.',s:'It can fly in the sky!'},
+ {id:'tree',w:'christmas tree',show:'CHRISTMAS TREE',a:['christmastree','tree','newyeartree','firtree','xmastree'],r:'I am green. At New Year I stand in your home with toys and lights on me.',ru:'Зелёная, на неё вешают игрушки.',s:'It is green and bright.'},
+ {id:'present',w:'present',show:'PRESENT',a:['present','gift','presents','gifts','giftbox'],r:'I am a box with a bow. You find me under the tree. What is inside?',ru:'Коробка с бантом под ёлкой.',s:'I love presents!'},
+ {id:'penguin',w:'penguin',show:'PENGUIN',a:['penguin','pinguin'],r:'I am a black and white bird. I can\'t fly, but I can swim. I live where it is very cold.',ru:'Чёрно-белая птица, не летает, но плавает.',s:'It lives in the cold.'},
+ {id:'gingerbread',w:'gingerbread man',show:'GINGERBREAD MAN',a:['gingerbreadman','gingerbread','gingerman','cookie','gingerbreadcookie'],r:'I am a sweet cookie man. I am brown. Run, run, as fast as you can!',ru:'Печенье-человечек, коричневый, сладкий.',s:'Run, run, as fast as you can!'},
+ {id:'candycane',w:'candy cane',show:'CANDY CANE',a:['candycane','candy','candystick','cane'],r:'I am a sweet stick. I am red and white. I look like the letter J.',ru:'Красно-белая сладкая палочка, похожа на букву J.',s:'It is red, white and sweet.'}
 ];
 const norm=s=>s.toLowerCase().replace(/\b(a|an|the)\b/g,'').replace(/[^a-z]/g,'');
 let idx=0,tries=0,shown=0,done=[],school='';
 try{done=JSON.parse(localStorage.getItem('nyq-done'))||[];school=localStorage.getItem('nyq-school')||''}catch(e){}
 $('schoolIn').value=school;$('schoolIn').oninput=e=>{school=e.target.value;try{localStorage.setItem('nyq-school',school)}catch(e){}};
 const cur=()=>Q[idx];
+const capInfo=()=>({word:cur().show,words:Q.filter(q=>done.includes(q.id)).map(q=>q.show),total:Q.length,school});
+function muteLabel(){$('mute').textContent=Music.muted?'♪ Музыка выкл':'♪ Музыка вкл'}
+muteLabel();$('mute').onclick=()=>{Music.unlock();Music.setMuted(!Music.muted);muteLabel()};
 function blanks(){let k=0;return cur().w.split('').map(c=>c===' '?' ':(k++<shown?c.toUpperCase():'_')).join(' ')}
 function dots(){$('dots').innerHTML=Q.map((q,i)=>`<button data-i="${i}" class="${i===idx?'on ':''}${done.includes(q.id)?'done':''}" aria-label="Загадка ${i+1}">${done.includes(q.id)?'✓':i+1}</button>`).join('')}
-function show(i){idx=i;tries=0;shown=0;const q=cur();$('num').textContent=`Riddle ${i+1} of ${Q.length}`;$('riddle').textContent=q.r;$('ru').textContent=q.ru;$('blanks').textContent=blanks();$('ans').value='';$('fb').textContent='';$('win').hidden=true;$('quest').hidden=false;$('ed').classList.remove('show');dots()}
-$('dots').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+function show(i){idx=i;tries=0;shown=0;const q=cur();Music.stop();Speech.stop();$('num').textContent=`Riddle ${i+1} of ${Q.length}`;$('riddle').textContent=q.r;$('ru').textContent=q.ru;$('blanks').textContent=blanks();$('ans').value='';$('fb').textContent='';$('win').hidden=true;$('quest').hidden=false;$('ed').classList.remove('show');dots()}
+$('dots').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=Q[+b.dataset.i].id};
 $('hintBtn').onclick=()=>{if(shown<cur().w.replace(/ /g,'').length-1)shown++;$('blanks').textContent=blanks()};
-$('form').onsubmit=e=>{e.preventDefault();const v=norm($('ans').value);if(!v)return;const q=cur();
- if(q.a.includes(v))return win();tries++;$('fb').textContent=['Try again!','Not quite. Look at the hint!','Almost! Here is a letter.'][Math.min(tries-1,2)];
+$('form').onsubmit=e=>{e.preventDefault();Music.unlock();const v=norm($('ans').value);if(!v)return;const q=cur();
+ if(q.a.includes(v))return win();tries++;Music.wrong();$('fb').textContent=['Try again!','Not quite. Look at the hint!','Almost! Here is a letter.'][Math.min(tries-1,2)];
  if(tries>=2)shown=Math.max(shown,Math.min(tries-1,q.w.replace(/ /g,'').length-1));$('blanks').textContent=blanks();const c=$('quest');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')};
 const mv=$('mv');
 function win(){const q=cur();if(!done.includes(q.id)){done.push(q.id);try{localStorage.setItem('nyq-done',JSON.stringify(done))}catch(e){}}dots();
+ Music.fanfare();Music.play(q.id,1.7);setTimeout(()=>{if(cur()===q)Speech.hero(q.id)},1900);
  $('quest').hidden=true;$('winT').textContent=['Well done!','Super!','Great job!','Excellent!'][Math.floor(Math.random()*4)];
- $('say').textContent='';const b=document.createElement('b');b.textContent=q.big;$('say').append(b,' '+q.s);
- mv.src='models/'+q.id+'.glb';$('capBig').textContent=q.big;$('capSmall').textContent=(school?school+' · ':'')+q.s;
- $('win').hidden=false;$('win').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(checkAR,1500)}
-function checkAR(){$('noar').hidden=mv.canActivateAR!==false}
-mv.addEventListener('load',checkAR);
+ $('say').textContent='';const b=document.createElement('b');b.textContent=q.show+'!';$('say').append('It\'s ',b,' '+q.s);
+ mv.src='models/'+q.id+'.glb';$('capBig').textContent=q.show+'!';
+ $('win').hidden=false;$('win').scrollIntoView({behavior:'smooth',block:'start'})}
+$('listen').onclick=()=>{Music.unlock();Speech.hero(cur().id)};
+$('magic').onclick=()=>{Music.unlock();MagicCam.open({id:cur().id,caption:capInfo})};
+$('resDone').onclick=()=>MagicCam.close();
 $('next').onclick=()=>{const n=Q.findIndex((q,i)=>i>idx&&!done.includes(q.id)),m=Q.findIndex(q=>!done.includes(q.id));location.hash=Q[n>=0?n:m>=0?m:(idx+1)%Q.length].id};
-/* ---------- photo editor ---------- */
-const pc=$('pc'),px=pc.getContext('2d');let photo=null,hero=null,withH=false,mx=0,my=0,ms=0;const P=new Map();
-function open(f,h){if(!f)return;const img=new Image();img.onload=()=>{const s=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));pc.width=Math.round(img.naturalWidth*s);pc.height=Math.round(img.naturalHeight*s);photo=img;withH=!!h;$('mctl').hidden=!withH;
- mx=pc.width*.5;my=pc.height*.55;ms=Math.min(pc.width,pc.height)*.6;$('sz').value=60;$('out').hidden=true;pc.hidden=false;$('ctl1').hidden=false;$('ctl2').hidden=true;$('ed').classList.add('show');draw()};img.src=URL.createObjectURL(f)}
+const pc=$('pc'),px=pc.getContext('2d');let edBlob=null;
 $('frame').onclick=()=>$('fileG').click();
-$('selfie').onclick=async()=>{hero=null;try{mv.autoRotate=false;await new Promise(r=>setTimeout(r,60));const b=await mv.toBlob({mimeType:'image/png'});const i=new Image();i.src=URL.createObjectURL(b);await i.decode();hero=i}catch(e){}$('fileC').click()};
-$('fileG').onchange=e=>{open(e.target.files[0],false);e.target.value=''};
-$('fileC').onchange=e=>{open(e.target.files[0],true);mv.autoRotate=true;e.target.value=''};
-$('sz').oninput=e=>{ms=Math.min(pc.width,pc.height)*e.target.value/100;draw()};
-const toC=e=>{const r=pc.getBoundingClientRect();return[(e.clientX-r.left)*pc.width/r.width,(e.clientY-r.top)*pc.height/r.height]};
-pc.onpointerdown=e=>{if(!withH)return;pc.setPointerCapture(e.pointerId);P.set(e.pointerId,toC(e))};
-pc.onpointermove=e=>{if(!P.has(e.pointerId))return;const p=toC(e),o=P.get(e.pointerId);
- if(P.size===1){mx+=p[0]-o[0];my+=p[1]-o[1]}else if(P.size===2){const pts=[...P.entries()].map(([k,v])=>k===e.pointerId?p:v),old=[...P.values()];const d=Math.hypot(pts[0][0]-pts[1][0],pts[0][1]-pts[1][1]),d0=Math.hypot(old[0][0]-old[1][0],old[0][1]-old[1][1]);if(d0>10){ms=Math.max(60,Math.min(Math.max(pc.width,pc.height)*1.4,ms*d/d0));$('sz').value=Math.round(ms/Math.min(pc.width,pc.height)*100)}}
- P.set(e.pointerId,p);draw()};
-pc.onpointerup=pc.onpointercancel=e=>P.delete(e.pointerId);
-function rr(x,y,w,h,r){px.beginPath();px.moveTo(x+r,y);px.arcTo(x+w,y,x+w,y+h,r);px.arcTo(x+w,y+h,x,y+h,r);px.arcTo(x,y+h,x,y,r);px.arcTo(x,y,x+w,y,r);px.closePath()}
-function fit(t,max,size,wt){let s=size;px.font=`${wt} ${s}px Fredoka,sans-serif`;while(px.measureText(t).width>max&&s>10){s-=2;px.font=`${wt} ${s}px Fredoka,sans-serif`}}
-function draw(){if(!photo)return;const W=pc.width,H=pc.height,u=Math.min(W,H)/1000,q=cur();
- px.drawImage(photo,0,0,W,H);
- if(withH&&hero){const hw=ms*hero.naturalWidth/hero.naturalHeight;px.drawImage(hero,mx-hw/2,my-ms/2,hw,ms)}
- px.textBaseline='middle';const tag='ENGLISH DECADE 2026';px.font=`700 ${44*u}px Fredoka,sans-serif`;const tw=px.measureText(tag).width;rr(36*u,36*u,tw+56*u,84*u,42*u);px.fillStyle='#ffcf33';px.fill();px.fillStyle='#13204a';px.fillText(tag,64*u,79*u);
- if(school.trim()){px.font=`600 ${34*u}px Fredoka,sans-serif`;const sw=px.measureText(school).width;rr(36*u,132*u,sw+44*u,58*u,29*u);px.fillStyle='rgba(12,26,61,.8)';px.fill();px.fillStyle='#fff';px.fillText(school,58*u,162*u)}
- px.save();px.translate(W-140*u,190*u);px.rotate(.22);px.fillStyle='#e63946';px.beginPath();px.arc(0,0,108*u,0,7);px.fill();px.lineWidth=9*u;px.strokeStyle='#fff';px.stroke();px.fillStyle='#fff';px.textAlign='center';
- px.font=`700 ${36*u}px Fredoka,sans-serif`;px.fillText('MERRY',0,-22*u);fit('CHRISTMAS!',180*u,34*u,700);px.fillText('CHRISTMAS!',0,22*u);px.restore();px.textAlign='left';
- const bh=280*u,g=px.createLinearGradient(0,H-bh,0,H);g.addColorStop(0,'rgba(11,20,70,0)');g.addColorStop(.35,'rgba(11,20,70,.82)');g.addColorStop(1,'rgba(11,20,70,.94)');px.fillStyle=g;px.fillRect(0,H-bh,W,bh);
- px.fillStyle='#fff';fit(q.big,W-80*u,76*u,700);px.fillText(q.big,40*u,H-142*u);px.fillStyle='#ffcf33';fit(q.s+'  Happy New Year!',W-80*u,40*u,500);px.fillText(q.s+'  Happy New Year!',40*u,H-66*u)}
-$('done').onclick=()=>{draw();pc.toBlob(b=>{const o=$('out');o.src=URL.createObjectURL(b);o.hidden=false;pc.hidden=true;$('ctl1').hidden=true;$('ctl2').hidden=false},'image/jpeg',.92)};
-$('edit').onclick=()=>{$('out').hidden=true;pc.hidden=false;$('ctl1').hidden=false;$('ctl2').hidden=true};
-$('back').onclick=$('close').onclick=()=>{$('ed').classList.remove('show');photo=null};
+$('fileG').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const img=new Image();img.onload=()=>{const s=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight));pc.width=Math.round(img.naturalWidth*s);pc.height=Math.round(img.naturalHeight*s);px.drawImage(img,0,0,pc.width,pc.height);drawCaptions(px,pc.width,pc.height,capInfo());pc.toBlob(b=>edBlob=b,'image/jpeg',.92);$('ed').classList.add('show')};img.src=URL.createObjectURL(f)};
+$('edBack').onclick=()=>$('ed').classList.remove('show');
+$('edSave').onclick=()=>{if(!edBlob)return;const a=document.createElement('a');a.href=URL.createObjectURL(edBlob);a.download='english-decade-'+cur().id+'.jpg';document.body.appendChild(a);a.click();a.remove()};
 function route(){const i=Q.findIndex(q=>q.id===location.hash.slice(1));show(i>=0?i:Math.max(0,Q.findIndex(q=>!done.includes(q.id))))}
 addEventListener('hashchange',route);route();
 document.fonts&&document.fonts.load('700 40px Fredoka');
 }
 </script>
+<script src="js/magiccam.js"></script>
 </body>
 </html>
