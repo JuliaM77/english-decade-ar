@@ -65,6 +65,7 @@ model-viewer[ar-status="session-started"] .arcap{display:block}
 .school input{width:100%;margin-top:4px;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid #ffffff22;background:var(--card);color:var(--ink);min-height:46px}
 .xr{position:fixed;inset:0;z-index:40;font-family:Fredoka,sans-serif;color:#fff}
 .xrClose{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));min-height:44px;background:#000a;color:#fff;border:1px solid #fff5;z-index:3}
+.xrTimer{position:absolute;left:12px;top:calc(70px + env(safe-area-inset-top));min-height:48px;background:#000b;color:#fff;border:1px solid #fff5;z-index:3;font-size:16px}
 .xrMsg{position:absolute;left:16px;right:16px;top:42%;text-align:center;background:#000a;border-radius:14px;padding:12px;margin:0;font-size:17px}
 .xrBar{position:absolute;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));display:grid;gap:10px;z-index:3}
 .xrRow{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -143,7 +144,7 @@ model-viewer[ar-status="session-started"] .arcap{display:block}
     </model-viewer>
     <button class="ghost" id="listen" type="button" style="margin:10px 0 0">🔊 Послушать, что говорит герой</button>
     <button class="big" id="arGo" type="button">🎄 Поставить героя в рекреации (AR)</button>
-    <p class="small" id="arNote">Герой встанет на пол в полный рост. Встань рядом — и нажми кнопку фото!</p>
+    <p class="small" id="arNote">Герой встанет на пол в полный рост. Встань рядом — и нажми кнопку фото! Хочешь сам попасть в кадр без помощника — включи таймер 10 секунд.</p>
     <button class="w" id="magic" type="button" style="margin-top:10px">📸 Волшебная камера (селфи с героем)</button>
     <details>
       <summary>Сделал фото или скриншот без надписей?</summary>
@@ -177,6 +178,7 @@ model-viewer[ar-status="session-started"] .arcap{display:block}
 <section class="xr" id="xr" hidden aria-label="AR">
   <div class="xrcap" id="xrCap" hidden><div class="t">ENGLISH DECADE 2026</div><div class="b"><strong class="gv">Merry Christmas!</strong><span id="xrWord"></span></div></div>
   <button class="xrClose" id="xrClose" type="button">✕ Выйти</button>
+  <button class="xrTimer" id="xrTimer" type="button" hidden>⏱ 3 с</button>
   <p class="xrMsg" id="xrMsg"></p>
   <div class="cd" id="xrCd" hidden></div>
   <div class="xrBar">

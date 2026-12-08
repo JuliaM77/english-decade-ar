@@ -20,7 +20,7 @@ async function start(o){opts=o;ARPhoto.last=o;if(session)return;
   if(hero){scene.remove(hero);hero=null}
   const g=await loadHero(o.id);hero=g.scene;hero.visible=false;scene.add(hero);mixer=new THREE.AnimationMixer(hero);if(g.animations[0])mixer.clipAction(g.animations[0]).play();
   scaleK=1;hero.scale.setScalar(1);placed=false;
-  $('xr').hidden=false;$('xrCap').hidden=true;$('xrPlace').hidden=false;$('xrShot').hidden=true;$('xrSize').hidden=true;$('xrMove').hidden=true;msg('Медленно поводи телефоном над полом…');
+  $('xr').hidden=false;$('xrCap').hidden=true;$('xrPlace').hidden=false;$('xrShot').hidden=true;$('xrSize').hidden=true;$('xrMove').hidden=true;$('xrTimer').hidden=true;msg('Медленно поводи телефоном над полом…');
   session=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay','camera-access','light-estimation'],domOverlay:{root:$('xr')}});
   R.xr.setReferenceSpaceType('local');await R.xr.setSession(session);
   const viewer=await session.requestReferenceSpace('viewer');hitSrc=await session.requestHitTestSource({space:viewer});
@@ -38,7 +38,7 @@ function frame(t,f){const dt=clock.getDelta();if(mixer)mixer.update(dt);
 function place(){if(!reticle.visible)return;const p=new THREE.Vector3().setFromMatrixPosition(reticle.matrix);hero.position.copy(p);
  const c=new THREE.Vector3();R.xr.getCamera(cam).getWorldPosition(c);hero.rotation.set(0,Math.atan2(c.x-p.x,c.z-p.z),0);hero.visible=true;
  shadow.position.copy(p).add(new THREE.Vector3(0,.002,0));const b=new THREE.Box3().setFromObject(hero),sz=b.getSize(new THREE.Vector3());shadow.scale.set(Math.max(sz.x,sz.z)*1.3,1,Math.max(sz.x,sz.z)*1.3);shadow.visible=true;
- placed=true;reticle.visible=false;msg('');$('xrPlace').hidden=true;$('xrShot').hidden=false;$('xrSize').hidden=false;$('xrMove').hidden=false;$('xrCap').hidden=false;
+ placed=true;reticle.visible=false;msg('');$('xrPlace').hidden=true;$('xrShot').hidden=false;$('xrSize').hidden=false;$('xrMove').hidden=false;$('xrCap').hidden=false;$('xrTimer').hidden=false;
  window.Speech&&Speech.hero(opts.id)}
 function resize(k){scaleK=Math.min(2.5,Math.max(.3,scaleK*k));hero.scale.setScalar(scaleK);shadow.scale.multiplyScalar(k)}
 function readTex(gl,tex,w,h){if(!fb)fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
@@ -54,8 +54,11 @@ function capture(f,ref){const gl=R.getContext(),pose=f.getViewerPose(ref);if(!po
  const heroC=toCanvas(hp,vp.width,vp.height,true);const W=vp.width,H=vp.height,out=document.createElement('canvas');out.width=W;out.height=H;const x=out.getContext('2d');
  x.drawImage(camC,0,0,W,H);x.drawImage(heroC,0,0);drawCaptions(x,W,H,opts.caption());
  out.toBlob(b=>{busy=false;window.Music&&Music.shutter();session.end();MagicCam.showResult(b,opts.id)},'image/jpeg',.92)}
-async function shot(){if(busy||!placed)return;busy=true;window.Speech&&Speech.cheese(opts.id);await new Promise(r=>setTimeout(r,900));
- for(const n of[3,2,1]){$('xrCd').textContent=n;$('xrCd').hidden=false;window.Music&&Music.tick(n===1);await new Promise(r=>setTimeout(r,800))}$('xrCd').hidden=true;want=true}
+let timerS=3;
+async function shot(){if(busy||!placed)return;busy=true;const seq=[...Array(timerS)].map((_,i)=>timerS-i);
+ for(const n of seq){if(n===2)window.Speech&&Speech.cheese(opts.id);$('xrCd').textContent=n;$('xrCd').hidden=false;window.Music&&Music.tick(n===1);await new Promise(r=>setTimeout(r,1000))}
+ $('xrCd').hidden=true;want=true}
+$('xrTimer').onclick=()=>{timerS=timerS===3?10:3;$('xrTimer').textContent='⏱ '+timerS+' с'};
 $('xrPlace').onclick=place;$('xrShot').onclick=shot;$('xrClose').onclick=stop;
 $('xrBig').onclick=()=>resize(1.15);$('xrSmall').onclick=()=>resize(1/1.15);
 $('xrMove').onclick=()=>{placed=false;hero.visible=false;shadow.visible=false;$('xrPlace').hidden=false;$('xrShot').hidden=true;$('xrSize').hidden=true;$('xrMove').hidden=true};
